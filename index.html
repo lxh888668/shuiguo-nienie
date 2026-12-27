@@ -46,7 +46,11 @@ function draw(squash,cracks){
  <g transform="translate(100 112) scale(${sx} ${sy}) translate(-100 -112)">
  <path d="M100 34 C58 34 34 66 34 106 C34 150 64 184 100 184 C136 184 166 150 166 106 C166 66 142 34 100 34Z" fill="url(#g)"/>
  ${stripes}${seeds}${f.crease?'<path d="M100 40 Q84 110 100 180" stroke="'+f.dark+'" stroke-width="4" fill="none" opacity=".5"/>':''}
- <ellipse cx="72" cy="72" rx="20" ry="30" fill="#fff" opacity=".38" transform="rotate(-18 72 72)"/>
+ <ellipse cx="100" cy="186" rx="46" ry="8" fill="#000" opacity=".14"/>
+ ${Array.from({length:70},(_,i)=>{const a=i*2.399,r=12+(i%9)*7.2,x=100+Math.cos(a)*r*.82,y=110+Math.sin(a)*r;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+(i%3)*.7).toFixed(1)}" fill="${i%2?'#ffffff':'#000000'}" opacity="${i%2?.16:.10}"/>`}).join('')}
+ <ellipse cx="72" cy="72" rx="20" ry="30" fill="#fff" opacity=".42" transform="rotate(-18 72 72)"/>
+ <ellipse cx="66" cy="62" rx="8" ry="14" fill="#fff" opacity=".65" transform="rotate(-18 66 62)"/>
+ <path d="M150 70 Q168 110 150 152" stroke="#fff" stroke-width="5" fill="none" opacity=".28" stroke-linecap="round"/>
  <path d="M100 36 Q104 16 120 10" stroke="#6a4c2f" stroke-width="6" fill="none" stroke-linecap="round"/>
  <path d="M104 28 Q132 6 150 22 Q128 42 104 28Z" fill="${f.leaf}"/>${crack}</g>`;
 }
