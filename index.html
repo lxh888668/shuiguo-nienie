@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>水果脆皮捏捏</title><style>
 *{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{font-family:system-ui;background:linear-gradient(180deg,#fff7e6,#ffe3ec);overflow:hidden;height:100dvh;user-select:none}
 #top{padding:14px;text-align:center}#top h1{font-size:26px;color:#7a2e0e}#top p{color:#9a5a3a;font-size:13px;margin-top:4px}
-#bar{display:flex;gap:8px;justify-content:center;padding:6px;flex-wrap:wrap}.chip{background:#fff;border:2px solid #ffb3c6;border-radius:999px;padding:6px 14px;font-weight:700;color:#c9184a;cursor:pointer}.chip.on{background:#ff4d6d;color:#fff}
-#stage{position:relative;height:62dvh;display:flex;align-items:center;justify-content:center}
+#bar{display:flex;gap:8px;padding:6px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}.chip{flex:0 0 auto}.chip{background:#fff;border:2px solid #ffb3c6;border-radius:999px;padding:6px 14px;font-weight:700;color:#c9184a;cursor:pointer}.chip.on{background:#ff4d6d;color:#fff}
+#stage{position:relative;height:58dvh;display:flex;align-items:center;justify-content:center}
 #fruit{width:min(72vw,340px);height:min(72vw,340px);cursor:pointer;touch-action:none;filter:drop-shadow(0 24px 24px rgba(122,46,14,.28));transition:transform .05s}
 canvas#fx{position:absolute;inset:0;pointer-events:none}
 #hint{text-align:center;color:#7a2e0e;font-weight:700;padding:8px}
