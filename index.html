@@ -1,18 +1,18 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>水果脆皮捏捏</title><style>
-*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{font-family:system-ui;background:linear-gradient(180deg,#fff7e6,#ffe3ec);overflow:hidden;height:100dvh;user-select:none}
+*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{font-family:system-ui;background:linear-gradient(180deg,#f3d9b8,#e8c39a),repeating-linear-gradient(90deg,transparent 0 90px,rgba(160,110,60,.18) 90px 92px);background-blend-mode:multiply;overflow:hidden;height:100dvh;user-select:none}
 #top{padding:14px;text-align:center}#top h1{font-size:26px;color:#7a2e0e}#top p{color:#9a5a3a;font-size:13px;margin-top:4px}
 #bar{display:flex;gap:8px;padding:6px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}.chip{flex:0 0 auto}.chip{background:#fff;border:2px solid #ffb3c6;border-radius:999px;padding:6px 14px;font-weight:700;color:#c9184a;cursor:pointer}.chip.on{background:#ff4d6d;color:#fff}
 #stage{position:relative;height:58dvh;display:flex;align-items:center;justify-content:center}
-#fruit{width:min(72vw,340px);height:min(72vw,340px);cursor:pointer;touch-action:none;filter:drop-shadow(0 24px 24px rgba(122,46,14,.28));transition:transform .05s}
+#bag{position:relative;padding:26px;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 40%,rgba(255,255,255,.45) 70%,rgba(255,255,255,.15));border:2px solid rgba(255,255,255,.75);box-shadow:inset 0 0 40px rgba(255,255,255,.55),0 24px 34px rgba(122,46,14,.28);backdrop-filter:blur(1px)}#bag:before{content:'';position:absolute;inset:8px;border:2px dashed rgba(255,255,255,.8);border-radius:20px;pointer-events:none}#fruit{width:min(62vw,300px);height:min(62vw,300px);cursor:pointer;touch-action:none;filter:drop-shadow(0 24px 24px rgba(122,46,14,.28));transition:transform .05s}
 canvas#fx{position:absolute;inset:0;pointer-events:none}
 #hint{text-align:center;color:#7a2e0e;font-weight:700;padding:8px}
 #score{text-align:center;font-size:15px;color:#590d22}
 .shake{animation:shk .45s}@keyframes shk{0%,100%{transform:translate(0)}20%{transform:translate(-10px,4px) rotate(-1deg)}40%{transform:translate(9px,-5px) rotate(1deg)}60%{transform:translate(-7px,-3px)}80%{transform:translate(6px,3px)}}
 </style></head><body>
-<div id="top"><h1>水果脆皮捏捏</h1><p>按住挤压，松手回弹；捏到临界点——爆浆！</p></div>
+<div id="top"><h1 style="font-size:34px;color:#0b6e4f;text-shadow:2px 2px 0 #fff3b0">再捏一颗 · 脆皮捏捏</h1><p>按住挤压，松手回弹；捏到临界点——爆浆！</p></div>
 <div id="bar"></div>
-<div id="stage"><canvas id="fx"></canvas><svg id="fruit" viewBox="0 0 200 200"></svg></div>
-<div id="score"></div><div id="hint">👆 按住水果用力捏</div>
+<div id="stage"><canvas id="fx"></canvas><div id="bag"><svg id="fruit" viewBox="0 0 200 200"></svg></div></div>
+<div id="score"></div><div id="hint"><span style="background:#0b6e4f;color:#fff;padding:10px 34px;border-radius:999px;font-size:18px;box-shadow:0 4px 0 #084c36">捏一下 · 按住用力</span></div>
 <script>
 const FRUITS=[
 {name:'草莓',body:'#ff3355',dark:'#c9184a',juice:'#ff4d6d',leaf:'#2d9d4f',seeds:1},
