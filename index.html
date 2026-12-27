@@ -35,61 +35,168 @@ const FRUITS=[
 {name:'星球',body:'#4cc9f0',dark:'#4361ee',juice:'#b8f2e6',leaf:'#7209b7',stripes:1},
 {name:'彩虹球',body:'#f72585',dark:'#7209b7',juice:'#4cc9f0',leaf:'#ffd60a',stripes:1},
 {name:'梨',body:'#d9ed92',dark:'#99d98c',juice:'#e9f5db',leaf:'#2d9d4f'},{name:'青苹果',body:'#80b918',dark:'#55a630',juice:'#d8f3dc',leaf:'#2d9d4f'},{name:'香蕉',body:'#ffe45e',dark:'#e0aa00',juice:'#fff3b0',leaf:'#2d9d4f'},{name:'木瓜',body:'#ff9500',dark:'#e07b00',juice:'#ffcf56',leaf:'#2d9d4f'},{name:'李子',body:'#7209b7',dark:'#3a0ca3',juice:'#c77dff',leaf:'#2d9d4f'},{name:'椰子',body:'#a98467',dark:'#6c5849',juice:'#f0ead2',leaf:'#2d9d4f'},{name:'牛油果',body:'#55a630',dark:'#2d6a4f',juice:'#d8f3dc',leaf:'#2d9d4f'},{name:'蓝莓果',body:'#4361ee',dark:'#3a0ca3',juice:'#7209b7',leaf:'#2d9d4f'},{name:'猕猴桃果',body:'#8ac926',dark:'#5a8f1a',juice:'#b5e48c',leaf:'#2d9d4f'},{name:'柿子',body:'#fb8500',dark:'#e07b00',juice:'#ffcf56',leaf:'#2d9d4f'},{name:'杏',body:'#ffb703',dark:'#fb8500',juice:'#ffe5b4',leaf:'#2d9d4f'},{name:'无花果',body:'#7b2cbf',dark:'#5a189a',juice:'#c77dff',leaf:'#2d9d4f'},{name:'红枣',body:'#ba1826',dark:'#660708',juice:'#e5383b',leaf:'#2d9d4f'},{name:'榴莲',body:'#d9ed92',dark:'#99d98c',juice:'#fefae0',leaf:'#2d9d4f'},{name:'山竹',body:'#5a189a',dark:'#3a0ca3',juice:'#ffffff',leaf:'#2d9d4f'},{name:'红毛丹',body:'#ef233c',dark:'#ba1826',juice:'#ff8fab',leaf:'#2d9d4f'},{name:'荔枝',body:'#ff8fab',dark:'#ef476f',juice:'#fff0f3',leaf:'#2d9d4f'},{name:'龙眼',body:'#cb997e',dark:'#9c6644',juice:'#ffe5d9',leaf:'#2d9d4f'},{name:'百香果',body:'#7209b7',dark:'#3a0ca3',juice:'#ffd60a',leaf:'#2d9d4f'},{name:'番石榴',body:'#b5e48c',dark:'#76c893',juice:'#ffcfd2',leaf:'#2d9d4f'},{name:'柚子',body:'#fefae0',dark:'#faedcd',juice:'#ffffff',leaf:'#2d9d4f'},{name:'葡萄柚',body:'#ff8fab',dark:'#ef476f',juice:'#ffc2d1',leaf:'#2d9d4f'},{name:'橘子',body:'#ff9500',dark:'#e07b00',juice:'#ffb703',leaf:'#2d9d4f'},{name:'金橘',body:'#ffb703',dark:'#fb8500',juice:'#ffe45e',leaf:'#2d9d4f'},{name:'石榴',body:'#d90429',dark:'#8d0801',juice:'#ef233c',leaf:'#2d9d4f'},{name:'杨梅',body:'#ba1826',dark:'#660708',juice:'#e5383b',leaf:'#2d9d4f'},{name:'枇杷',body:'#ffb703',dark:'#fb8500',juice:'#ffe5b4',leaf:'#2d9d4f'},{name:'桑葚',body:'#3a0ca3',dark:'#240046',juice:'#7209b7',leaf:'#2d9d4f'},{name:'覆盆子',body:'#ef476f',dark:'#c9184a',juice:'#ff8fab',leaf:'#2d9d4f'},{name:'黑莓',body:'#240046',dark:'#10002b',juice:'#5a189a',leaf:'#2d9d4f'},{name:'蔓越莓',body:'#d90429',dark:'#8d0801',juice:'#ef233c',leaf:'#2d9d4f'},{name:'杨桃',body:'#ffd60a',dark:'#e0aa00',juice:'#ffe45e',leaf:'#2d9d4f'},{name:'菠萝蜜',body:'#ffd60a',dark:'#e07b00',juice:'#ffe5b4',leaf:'#2d9d4f'},{name:'面包果',body:'#b5e48c',dark:'#76c893',juice:'#e9f5db',leaf:'#2d9d4f'},{name:'释迦',body:'#99d98c',dark:'#55a630',juice:'#e9f5db',leaf:'#2d9d4f'},{name:'人参果',body:'#fefae0',dark:'#faedcd',juice:'#ffffff',leaf:'#2d9d4f'},{name:'雪莲果',body:'#cb997e',dark:'#9c6644',juice:'#ffe5d9',leaf:'#2d9d4f'},{name:'莲雾',body:'#ff8fab',dark:'#ef476f',juice:'#ffc2d1',leaf:'#2d9d4f'},{name:'青梅',body:'#80b918',dark:'#55a630',juice:'#d8f3dc',leaf:'#2d9d4f'},{name:'山楂',body:'#d90429',dark:'#8d0801',juice:'#ef233c',leaf:'#2d9d4f'},{name:'海棠果',body:'#ef233c',dark:'#ba1826',juice:'#ff8fab',leaf:'#2d9d4f'},{name:'沙棘',body:'#fb8500',dark:'#e07b00',juice:'#ffb703',leaf:'#2d9d4f'},{name:'黑加仑',body:'#240046',dark:'#10002b',juice:'#5a189a',leaf:'#2d9d4f'},{name:'红加仑',body:'#ef233c',dark:'#ba1826',juice:'#ff8fab',leaf:'#2d9d4f'},{name:'醋栗',body:'#b5e48c',dark:'#76c893',juice:'#e9f5db',leaf:'#2d9d4f'},{name:'刺梨',body:'#ffd60a',dark:'#e0aa00',juice:'#ffe45e',leaf:'#2d9d4f'},{name:'火参果',body:'#ffb703',dark:'#fb8500',juice:'#76c893',leaf:'#2d9d4f'},{name:'蛋黄果',body:'#ffd60a',dark:'#e0aa00',juice:'#ffe5b4',leaf:'#2d9d4f'},{name:'神秘果',body:'#d90429',dark:'#8d0801',juice:'#ef233c',leaf:'#2d9d4f'},{name:'罗望子',body:'#9c6644',dark:'#7f5539',juice:'#cb997e',leaf:'#2d9d4f'},{name:'接骨木果',body:'#240046',dark:'#10002b',juice:'#3a0ca3',leaf:'#2d9d4f'},{name:'油桃',body:'#ff8fab',dark:'#ef476f',juice:'#ffc2d1',leaf:'#2d9d4f'},{name:'青柠',body:'#80b918',dark:'#55a630',juice:'#d8f3dc',leaf:'#2d9d4f'},{name:'哈密瓜',body:'#fefae0',dark:'#faedcd',juice:'#ffb703',leaf:'#2d9d4f'},{name:'甜瓜',body:'#d9ed92',dark:'#99d98c',juice:'#e9f5db',leaf:'#2d9d4f'},{name:'无核葡萄',body:'#9d4edd',dark:'#7209b7',juice:'#c77dff',leaf:'#2d9d4f'},{name:'冬枣',body:'#b5e48c',dark:'#76c893',juice:'#e9f5db',leaf:'#2d9d4f'},{name:'姑娘果',body:'#ffb703',dark:'#fb8500',juice:'#ffe5b4',leaf:'#2d9d4f'},{name:'拐枣',body:'#9c6644',dark:'#7f5539',juice:'#cb997e',leaf:'#2d9d4f'},{name:'嘉宝果',body:'#240046',dark:'#10002b',juice:'#ffffff',leaf:'#2d9d4f'},{name:'树莓',body:'#ef476f',dark:'#c9184a',juice:'#ff8fab',leaf:'#2d9d4f'},{name:'乌梅',body:'#240046',dark:'#10002b',juice:'#3a0ca3',leaf:'#2d9d4f'},{name:'奶酪',body:'#ffd60a',dark:'#e0aa00',juice:'#ffe45e',leaf:'#e07b00',seeds:1}];
-let cur=0,press=0,holding=false,popped=0,total=0,raf;
+const SHAPE={'草莓':'strawberry','橙子':'orange','西瓜':'watermelon','葡萄':'grapes','柠檬':'lemon','桃子':'peach','蓝莓':'blueberry','芒果':'mango','猕猴桃':'kiwi','火龙果':'dragon','菠萝':'pineapple','樱桃':'cherry','雪糕':'popsicle','布丁':'pudding','小熊':'bear','小猪':'pig','青蛙':'frog','星球':'planet','彩虹球':'rainbow','梨':'pear','青苹果':'apple','香蕉':'banana','木瓜':'papaya','李子':'plum','椰子':'coconut','牛油果':'avocado','蓝莓果':'blueberry','猕猴桃果':'kiwi','柿子':'persimmon','杏':'apricot','无花果':'fig','红枣':'date','榴莲':'durian','山竹':'mangosteen','红毛丹':'rambutan','荔枝':'lychee','龙眼':'longan','百香果':'passion','番石榴':'guava','柚子':'pomelo','葡萄柚':'grapefruit','橘子':'tangerine','金橘':'kumquat','石榴':'pomegranate','杨梅':'yangmei','枇杷':'loquat','桑葚':'mulberry','覆盆子':'raspberry','黑莓':'blackberry','蔓越莓':'cranberry','杨桃':'starfruit','菠萝蜜':'jackfruit','面包果':'breadfruit','释迦':'custard','人参果':'pepino','雪莲果':'yacon','莲雾':'waxapple','青梅':'greenplum','山楂':'hawthorn','海棠果':'crabapple','沙棘':'seabuckthorn','黑加仑':'currant','红加仑':'currant','醋栗':'gooseberry','刺梨':'prickly','火参果':'kiwano','蛋黄果':'canistel','神秘果':'miracle','罗望子':'tamarind','接骨木果':'elderberry','油桃':'nectarine','青柠':'lime','哈密瓜':'cantaloupe','甜瓜':'melon','无核葡萄':'grapes','冬枣':'winterdate','姑娘果':'groundcherry','拐枣':'raisintree','嘉宝果':'jaboticaba','树莓':'raspberry','乌梅':'smokedplum','奶酪':'cheese'};
+function R(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function leaf(x,y,r,sc){return `<path d="M0 0 Q26 -20 44 -4 Q26 16 0 0Z" fill="#2d9d4f" stroke="#1b6b35" stroke-width="2" transform="translate(${x} ${y}) rotate(${r}) scale(${sc||1})"/><path d="M2 0 Q22 -6 42 -4" stroke="#1b6b35" stroke-width="2" fill="none" transform="translate(${x} ${y}) rotate(${r}) scale(${sc||1})"/>`}
+function stem(x,y){return `<path d="M${x} ${y} Q${x+4} ${y-22} ${x+18} ${y-30}" stroke="#6a4c2f" stroke-width="7" fill="none" stroke-linecap="round"/>`}
+function hi(x,y,rx,ry){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45" transform="rotate(-18 ${x} ${y})"/><ellipse cx="${x-6}" cy="${y-10}" rx="${rx*.4}" ry="${ry*.45}" fill="#fff" opacity=".7" transform="rotate(-18 ${x} ${y})"/>`}
+function speck(cx,cy,rx,ry,n,col,op,seed){const r=R(seed||7);let s='';for(let i=0;i<n;i++){const a=r()*6.28,d=Math.sqrt(r());s+=`<circle cx="${(cx+Math.cos(a)*rx*d).toFixed(1)}" cy="${(cy+Math.sin(a)*ry*d).toFixed(1)}" r="${(1+r()*2.2).toFixed(1)}" fill="${col}" opacity="${op}"/>`}return s}
+function bumps(cx,cy,rx,ry,n,col,br,seed){const r=R(seed||11);let s='';for(let i=0;i<n;i++){const a=r()*6.28,d=.25+Math.sqrt(r())*.72;s+=`<circle cx="${(cx+Math.cos(a)*rx*d).toFixed(1)}" cy="${(cy+Math.sin(a)*ry*d).toFixed(1)}" r="${(br*(.7+r()*.6)).toFixed(1)}" fill="${col}" opacity=".55"/>`}return s}
+function spikes(cx,cy,rx,ry,n,len,col){let s='';for(let i=0;i<n;i++){const a=i/n*6.283,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,x2=cx+Math.cos(a)*(rx+len),y2=cy+Math.sin(a)*(ry+len),px=Math.cos(a+1.57)*7,py=Math.sin(a+1.57)*7;s+=`<path d="M${(x+px).toFixed(1)} ${(y+py).toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} L${(x-px).toFixed(1)} ${(y-py).toFixed(1)}Z" fill="${col}"/>`}return s}
+function cluster(f,rows,br,elong){let s=stem(100,44)+leaf(104,30,-18,1);rows.forEach((cnt,row)=>{const y=58+row*(br*1.55);for(let i=0;i<cnt;i++){const x=100+(i-(cnt-1)/2)*(br*1.72)+(row%2?br*.4:-br*.2);s+=`<circle cx="${x}" cy="${y}" r="${br}" fill="url(#g)"/><ellipse cx="${x-br*.35}" cy="${y-br*.4}" rx="${br*.32}" ry="${br*.22}" fill="#fff" opacity=".55"/>`}});return s}
+function shapeSVG(f){
+const B='url(#g)',D=f.dark;
+switch(SHAPE[f.name]||'plum'){
+case 'apple':case 'crabapple':return stem(100,52)+leaf(106,36,-14)+`<path d="M100 58 C86 40 46 40 38 76 C30 116 56 172 80 177 C91 179 109 179 120 177 C144 172 170 116 162 76 C154 40 114 40 100 58Z" fill="${B}"/>`+speck(100,112,52,54,26,'#fff',.25,3)+hi(70,84,15,24);
+case 'pear':return stem(100,40)+leaf(106,28,-16)+`<path d="M100 34 C84 34 76 56 78 78 C60 92 48 112 52 138 C56 166 76 182 100 182 C124 182 144 166 148 138 C152 112 140 92 122 78 C124 56 116 34 100 34Z" fill="${B}"/>`+speck(100,120,40,48,34,D,.35,5)+hi(76,104,13,26);
+case 'peach':case 'nectarine':return stem(100,44)+leaf(108,32,-12)+`<path d="M100 36 C112 50 148 52 158 88 C168 126 140 176 104 182 C66 176 34 132 42 92 C48 58 82 50 100 36Z" fill="${B}"/><path d="M100 40 Q82 104 98 180" stroke="${D}" stroke-width="5" fill="none" opacity=".55"/>`+speck(112,112,42,52,30,'#ff7096',.3,9)+hi(70,82,16,26);
+case 'plum':case 'greenplum':case 'smokedplum':return stem(100,48)+leaf(106,34,-14)+`<ellipse cx="100" cy="116" rx="60" ry="66" fill="${B}"/><path d="M100 54 Q88 116 100 178" stroke="${D}" stroke-width="4" fill="none" opacity=".45"/>`+(SHAPE[f.name]=='smokedplum'?speck(100,116,48,54,44,'#000',.4,13):hi(74,86,16,26));
+case 'apricot':case 'loquat':return stem(100,52)+leaf(106,38,-14)+`<path d="M100 50 C132 50 154 78 152 116 C150 152 128 178 100 178 C72 178 50 152 48 116 C46 78 68 50 100 50Z" fill="${B}"/><path d="M100 54 Q90 114 100 174" stroke="${D}" stroke-width="4" fill="none" opacity=".4"/><circle cx="100" cy="172" r="5" fill="${D}"/>`+hi(74,86,15,24);
+case 'strawberry':return `<path d="M100 186 C64 152 42 118 46 86 C50 58 72 48 100 48 C128 48 150 58 154 86 C158 118 136 152 100 186Z" fill="${B}"/>`+speck(100,108,44,52,42,'#ffe5ec',.95,17)+`<path d="M100 52 L84 30 L94 52 L76 38 L88 58 L60 52 L82 66 L118 66 L140 52 L112 58 L124 38 L106 52 L116 30Z" fill="#2d9d4f"/>`+hi(72,86,12,20);
+case 'banana':return `<path d="M52 34 C40 96 72 158 146 178 C160 182 168 168 156 160 C96 128 70 86 74 40 C74 28 56 24 52 34Z" fill="${B}"/><path d="M62 44 C58 98 88 148 148 168" stroke="${D}" stroke-width="5" fill="none" opacity=".55"/><path d="M52 34 L66 22 L76 34 L64 44Z" fill="#6a4c2f"/><path d="M146 178 l14 2 -6 10Z" fill="#6a4c2f"/>`+speck(96,112,34,44,14,'#9c6644',.35,19);
+case 'grapes':return cluster(f,[3,4,4,3,2,1],17);
+case 'currant':return cluster(f,[2,3,3,2,1],13);
+case 'elderberry':return cluster(f,[4,5,4,3],10);
+case 'seabuckthorn':return `<path d="M40 176 Q84 110 128 34" stroke="#6a4c2f" stroke-width="7" fill="none"/>`+leaf(118,44,-30,1.1)+leaf(76,112,160,.9)+Array.from({length:22},(_,i)=>{const t=i/21,x=48+t*76+((i*37)%29-14),y=166-t*122+((i*53)%25-12);return `<circle cx="${x}" cy="${y}" r="12" fill="${B}"/><circle cx="${x-4}" cy="${y-4}" r="3.5" fill="#fff" opacity=".6"/>`}).join('');
+case 'pineapple':return `<path d="M100 58 L84 12 L96 54 L70 22 L90 58 L52 40 L84 66 L116 66 L148 40 L110 58 L130 22 L104 54 L116 12Z" fill="#2d9d4f"/><clipPath id="cp"><ellipse cx="100" cy="126" rx="54" ry="62"/></clipPath><ellipse cx="100" cy="126" rx="54" ry="62" fill="${B}"/><g clip-path="url(#cp)">`+Array.from({length:7},(_,i)=>`<path d="M${52+i*16} 72 L${76+i*16} 182" stroke="${D}" stroke-width="4" opacity=".55"/><path d="M${148-i*16} 72 L${124-i*16} 182" stroke="${D}" stroke-width="4" opacity=".55"/>`).join('')+`</g>`+hi(74,96,12,24);
+case 'watermelon':return `<path d="M100 34 Q116 18 132 26" stroke="#1b6b35" stroke-width="6" fill="none"/><clipPath id="cw"><ellipse cx="100" cy="112" rx="72" ry="76"/></clipPath><ellipse cx="100" cy="112" rx="72" ry="76" fill="${B}"/><g clip-path="url(#cw)">`+[-52,-32,-12,10,32,52].map(x=>`<path d="M${100+x} 40 Q${100+x*1.25} 112 ${100+x} 184" stroke="#14532d" stroke-width="13" fill="none" opacity=".8"/>`).join('')+`</g>`+hi(66,76,14,26);
+case 'lemon':case 'lime':return leaf(138,58,-24)+`<path d="M28 108 C28 84 58 62 96 62 L118 62 C152 62 174 84 174 104 C174 128 150 150 114 152 L88 152 C54 152 28 132 28 108Z" fill="${B}"/><circle cx="30" cy="107" r="10" fill="${B}"/><circle cx="172" cy="104" r="10" fill="${B}"/>`+speck(100,107,58,34,40,D,.3,23)+hi(70,88,20,12);
+case 'orange':case 'grapefruit':return stem(100,46)+leaf(108,34,-14)+`<circle cx="100" cy="116" r="68" fill="${B}"/>`+speck(100,116,58,58,70,D,.35,29)+hi(72,84,17,25);
+case 'tangerine':return stem(100,58)+leaf(108,46,-14)+`<ellipse cx="100" cy="122" rx="70" ry="58" fill="${B}"/><ellipse cx="100" cy="66" rx="16" ry="7" fill="${D}" opacity=".6"/>`+speck(100,122,60,48,50,D,.3,31)+hi(70,94,17,20);
+case 'pomelo':return leaf(112,36,-16)+`<path d="M100 34 C124 34 138 58 148 92 C160 132 142 180 100 182 C58 180 40 132 52 92 C62 58 76 34 100 34Z" fill="${B}"/>`+speck(100,118,48,56,60,'#e9c46a',.4,37)+hi(72,88,15,26);
+case 'kumquat':case 'miracle':return stem(100,54)+leaf(106,42,-14)+`<ellipse cx="100" cy="120" rx="46" ry="62" fill="${B}"/>`+speck(100,120,36,50,36,D,.35,41)+hi(80,90,13,24);
+case 'mango':return stem(88,46)+leaf(94,34,-14)+`<path d="M84 44 C126 38 160 70 156 112 C152 152 118 182 82 178 C48 174 34 140 44 104 C52 72 58 48 84 44Z" fill="${B}"/><path d="M58 62 Q44 116 66 164" stroke="${D}" stroke-width="5" fill="none" opacity=".4"/>`+hi(76,84,16,26);
+case 'kiwi':return `<ellipse cx="100" cy="112" rx="58" ry="72" fill="#8a6d3b"/><ellipse cx="100" cy="112" rx="50" ry="64" fill="${B}"/>`+speck(100,112,42,54,60,'#3f6212',.5,43)+`<ellipse cx="100" cy="112" rx="16" ry="24" fill="#ecfccb"/>`+Array.from({length:16},(_,i)=>{const a=i/16*6.28;return `<circle cx="${100+Math.cos(a)*30}" cy="${112+Math.sin(a)*42}" r="3" fill="#1a2e05"/>`}).join('');
+case 'dragon':return spikes(100,112,58,66,14,20,'#57cc99')+`<ellipse cx="100" cy="112" rx="56" ry="70" fill="${B}"/>`+speck(100,112,44,56,36,'#fff',.5,47)+hi(76,82,14,26);
+case 'cherry':return `<path d="M66 108 Q76 52 128 30 M140 122 Q132 66 128 30" stroke="#386641" stroke-width="6" fill="none"/>`+leaf(128,32,-10,1.1)+`<circle cx="64" cy="136" r="42" fill="${B}"/><circle cx="140" cy="148" r="38" fill="${B}"/>`+hi(50,120,11,16)+hi(126,134,10,14);
+case 'blueberry':return `<circle cx="100" cy="112" r="66" fill="${B}"/><path d="M100 128 l7 14 15-4 -10 12 8 13 -15-6 -5 15 -6-15 -15 6 8-13 -10-12 15 4Z" fill="#1e1b4b" opacity=".85"/>`+speck(100,96,52,44,30,'#c7d2fe',.35,53)+hi(72,80,16,22);
+case 'raspberry':case 'blackberry':{let s=leaf(100,44,-6);for(let row=0;row<5;row++){const cnt=3+Math.min(row,2),y=66+row*24;for(let i=0;i<cnt;i++){const x=100+(i-(cnt-1)/2)*30;s+=`<circle cx="${x}" cy="${y}" r="17" fill="${B}"/><circle cx="${x-5}" cy="${y-6}" r="4.5" fill="#fff" opacity=".55"/>`}}return s}
+case 'mulberry':{let s=stem(100,36)+leaf(106,28,-14);for(let row=0;row<7;row++){for(let i=0;i<3;i++){const x=82+i*18+(row%2)*8,y=56+row*19;s+=`<circle cx="${x}" cy="${y}" r="13" fill="${B}"/><circle cx="${x-4}" cy="${y-4}" r="3.5" fill="#fff" opacity=".5"/>`}}return s}
+case 'yangmei':return stem(100,46)+leaf(106,34,-14)+`<circle cx="100" cy="118" r="64" fill="${B}"/>`+bumps(100,118,56,56,70,'#e5383b',7,59)+hi(72,86,14,20);
+case 'lychee':return stem(100,48)+leaf(106,36,-14)+`<circle cx="100" cy="118" r="62" fill="${B}"/>`+bumps(100,118,54,54,64,D,8,61)+hi(74,88,14,20);
+case 'longan':return stem(100,48)+leaf(106,36,-14)+`<circle cx="100" cy="118" r="60" fill="${B}"/>`+speck(100,118,50,50,44,D,.35,67)+hi(74,90,15,22);
+case 'rambutan':return spikes(100,114,54,54,36,26,'#57cc99')+`<circle cx="100" cy="114" r="56" fill="${B}"/>`+hi(76,88,14,20);
+case 'durian':return stem(100,36)+spikes(100,116,56,62,30,24,'#7f9c3a')+`<ellipse cx="100" cy="116" rx="58" ry="66" fill="${B}"/><path d="M100 52 L100 180 M58 76 Q100 116 142 76 M58 156 Q100 116 142 156" stroke="${D}" stroke-width="5" fill="none" opacity=".6"/>`;
+case 'mangosteen':return `<circle cx="100" cy="122" r="60" fill="${B}"/><path d="M62 72 Q100 44 138 72 Q124 92 100 88 Q76 92 62 72Z" fill="#2d9d4f"/><rect x="94" y="34" width="12" height="26" rx="6" fill="#386641"/><path d="M84 168 q16 -12 32 0 q-16 12 -32 0Z" fill="#d8b4fe"/>`+hi(74,94,15,22);
+case 'pomegranate':return `<path d="M84 44 L92 24 L100 42 L108 24 L116 44 L112 58 L88 58Z" fill="${D}"/><circle cx="100" cy="122" r="62" fill="${B}"/>`+speck(100,122,52,52,40,'#ff8fa3',.4,71)+hi(72,92,15,22);
+case 'persimmon':return `<ellipse cx="100" cy="124" rx="72" ry="56" fill="${B}"/><path d="M100 74 C84 56 58 58 52 72 C66 84 88 84 100 76 C112 84 134 84 148 72 C142 58 116 56 100 74Z" fill="#386641"/><rect x="94" y="48" width="12" height="22" rx="6" fill="#6a4c2f"/>`+hi(68,102,17,18);
+case 'fig':return stem(100,36)+`<path d="M100 34 C112 58 146 84 148 124 C150 160 128 184 100 184 C72 184 50 160 52 124 C54 84 88 58 100 34Z" fill="${B}"/><path d="M72 84 Q66 132 82 168 M128 84 Q134 132 118 168" stroke="${D}" stroke-width="4" fill="none" opacity=".5"/>`+hi(76,102,13,26);
+case 'coconut':return `<circle cx="100" cy="114" r="68" fill="${B}"/>`+speck(100,120,56,56,50,'#5c4033',.45,73)+`<circle cx="82" cy="76" r="8" fill="#3e2723"/><circle cx="118" cy="76" r="8" fill="#3e2723"/><circle cx="100" cy="94" r="8" fill="#3e2723"/>`+hi(68,132,15,22);
+case 'avocado':return stem(100,40)+`<path d="M100 36 C122 36 132 62 140 92 C152 134 138 180 100 182 C62 180 48 134 60 92 C68 62 78 36 100 36Z" fill="#1b4332"/><path d="M100 52 C116 52 124 74 130 98 C140 132 130 168 100 170 C70 168 60 132 70 98 C76 74 84 52 100 52Z" fill="#b7e4c7"/><circle cx="100" cy="132" r="24" fill="#7f5539"/><ellipse cx="92" cy="124" rx="7" ry="10" fill="#fff" opacity=".4"/>`;
+case 'papaya':return stem(100,38)+leaf(106,30,-14)+`<ellipse cx="100" cy="114" rx="50" ry="74" fill="${B}"/>`+speck(100,114,40,62,44,'#ffd166',.45,79)+hi(78,82,13,28);
+case 'date':case 'winterdate':return stem(100,44)+`<ellipse cx="100" cy="118" rx="${SHAPE[f.name]=='date'?44:56}" ry="64" fill="${B}"/>`+[-24,-8,8,24].map(x=>`<path d="M${100+x} 62 Q${100+x-8} 118 ${100+x} 174" stroke="${D}" stroke-width="4" fill="none" opacity=".5"/>`).join('')+hi(80,88,12,24);
+case 'cantaloupe':case 'melon':return `<path d="M100 40 Q118 24 134 34" stroke="#6a994e" stroke-width="7" fill="none"/><ellipse cx="100" cy="116" rx="66" ry="70" fill="${B}"/>`+(SHAPE[f.name]=='cantaloupe'?Array.from({length:9},(_,i)=>`<path d="M${44+i*14} 56 Q${64+i*10} 116 ${44+i*14} 176" stroke="#d4a373" stroke-width="3" fill="none" opacity=".7"/><path d="M40 ${62+i*13} Q100 ${82+i*10} 160 ${62+i*13}" stroke="#d4a373" stroke-width="3" fill="none" opacity=".7"/>`).join(''):[-40,-20,0,20,40].map(x=>`<path d="M${100+x} 50 Q${100+x*1.2} 116 ${100+x} 182" stroke="${D}" stroke-width="8" fill="none" opacity=".55"/>`).join(''))+hi(70,84,14,24);
+case 'starfruit':return stem(100,42)+`<path d="M100 36 L124 78 L172 84 L138 116 L148 164 L100 140 L52 164 L62 116 L28 84 L76 78Z" fill="${B}" stroke="${D}" stroke-width="4"/><path d="M100 40 L100 138 M34 86 L96 108 M166 86 L104 108 M56 158 L96 112 M144 158 L104 112" stroke="${D}" stroke-width="4" opacity=".55"/>`+hi(82,78,12,18);
+case 'jackfruit':case 'breadfruit':return stem(100,38)+`<ellipse cx="100" cy="116" rx="60" ry="72" fill="${B}"/>`+bumps(100,116,52,64,80,D,7,83)+hi(74,84,14,24);
+case 'custard':return stem(100,42)+`<path d="M100 44 C140 44 158 78 150 118 C142 156 124 182 100 182 C76 182 58 156 50 118 C42 78 60 44 100 44Z" fill="${B}"/>`+bumps(100,116,48,58,54,'#40916c',13,89)+hi(72,84,13,22);
+case 'pepino':return stem(100,44)+leaf(106,34,-14)+`<ellipse cx="100" cy="118" rx="54" ry="66" fill="${B}"/>`+[-30,-10,12,32].map(x=>`<path d="M${100+x} 60 Q${100+x-14} 118 ${100+x} 176" stroke="#7b2cbf" stroke-width="9" fill="none" opacity=".55"/>`).join('')+hi(76,88,13,24);
+case 'yacon':return `<path d="M78 30 C104 26 124 52 122 92 C120 138 108 182 88 186 C66 182 58 138 62 94 C65 58 62 34 78 30Z" fill="${B}"/>`+[70,100,130,158].map(y=>`<path d="M64 ${y} Q92 ${y+12} 120 ${y}" stroke="${D}" stroke-width="4" fill="none" opacity=".5"/>`).join('')+hi(80,76,11,26);
+case 'waxapple':return stem(100,44)+leaf(106,34,-14)+`<path d="M64 58 C64 46 136 46 136 58 C136 96 152 122 142 152 C132 180 68 180 58 152 C48 122 64 96 64 58Z" fill="${B}"/><ellipse cx="100" cy="176" rx="24" ry="8" fill="${D}"/>`+hi(76,96,14,30);
+case 'hawthorn':case 'cranberry':return stem(100,52)+leaf(106,40,-14)+`<circle cx="100" cy="120" r="56" fill="${B}"/>`+speck(100,120,46,46,36,'#ffe5ec',.7,97)+`<path d="M86 168 q14 10 28 0 l-6 12 h-16Z" fill="#6a4c2f"/>`+hi(76,92,14,20);
+case 'gooseberry':return stem(100,48)+`<ellipse cx="100" cy="120" rx="52" ry="62" fill="${B}"/>`+[-28,-9,10,29].map(x=>`<path d="M${100+x} 64 Q${100+x-10} 120 ${100+x} 176" stroke="#fff" stroke-width="5" fill="none" opacity=".65"/>`).join('')+hi(78,90,13,24);
+case 'prickly':return `<ellipse cx="100" cy="114" rx="54" ry="70" fill="${B}"/>`+speck(100,114,44,58,40,D,.6,101)+Array.from({length:20},(_,i)=>{const x=62+(i%5)*19,y=66+Math.floor(i/5)*30;return `<path d="M${x} ${y} l7 -12 M${x} ${y} l-7 -10" stroke="#fefae0" stroke-width="2.5"/>`}).join('')+hi(76,84,13,24);
+case 'kiwano':return spikes(100,114,52,62,18,16,'#e07b00')+`<ellipse cx="100" cy="114" rx="54" ry="66" fill="${B}"/>`+speck(100,114,44,54,34,'#76c893',.5,103)+hi(78,86,13,24);
+case 'canistel':return stem(100,44)+leaf(106,34,-14)+`<path d="M100 44 C134 56 152 88 146 128 C140 164 122 186 100 186 C78 186 60 164 54 128 C48 88 66 56 100 44Z" fill="${B}"/>`+hi(74,92,15,26);
+case 'tamarind':return `<path d="M52 34 C96 30 140 66 150 112 C158 148 140 182 112 184 C132 150 128 104 98 74 C76 52 54 48 40 54 C36 42 42 36 52 34Z" fill="${B}"/>`+[0,1,2,3].map(i=>`<path d="M${64+i*22} ${48+i*26} q22 8 30 30" stroke="${D}" stroke-width="5" fill="none" opacity=".6"/>`).join('');
+case 'groundcherry':return `<path d="M100 28 C132 52 152 92 144 140 C138 172 120 190 100 190 C80 190 62 172 56 140 C48 92 68 52 100 28Z" fill="#e9c46a" opacity=".92"/><path d="M100 30 L100 188 M68 56 Q84 120 76 178 M132 56 Q116 120 124 178" stroke="#bc6c25" stroke-width="4" fill="none" opacity=".6"/><circle cx="100" cy="128" r="34" fill="${B}"/>`+hi(88,112,10,14);
+case 'raisintree':return `<path d="M36 178 Q76 104 118 36 M76 116 Q112 96 150 100 M58 146 Q94 142 128 158" stroke="#6a4c2f" stroke-width="9" fill="none" stroke-linecap="round"/>`+[[118,36],[150,100],[128,158],[92,84],[62,132]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${B}"/><circle cx="${p[0]-5}" cy="${p[1]-5}" r="4.5" fill="#fff" opacity=".55"/>`).join('');
+case 'jaboticaba':return `<path d="M30 186 Q70 110 104 30" stroke="#5c4033" stroke-width="14" fill="none"/>`+[[72,118,34],[118,86,30],[62,62,26],[126,140,28]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${B}"/><ellipse cx="${p[0]-p[2]*.35}" cy="${p[1]-p[2]*.4}" rx="${p[2]*.3}" ry="${p[2]*.2}" fill="#fff" opacity=".55"/>`).join('');
+case 'guava':return stem(100,46)+leaf(106,34,-14)+`<path d="M100 46 C134 46 154 76 152 116 C150 154 128 182 100 182 C72 182 50 154 48 116 C46 76 66 46 100 46Z" fill="${B}"/><ellipse cx="100" cy="176" rx="15" ry="7" fill="${D}"/>`+speck(100,112,44,54,36,D,.3,107)+hi(74,86,14,24);
+case 'passion':return stem(100,46)+leaf(106,34,-14)+`<ellipse cx="100" cy="120" rx="56" ry="64" fill="${B}"/>`+speck(100,120,46,54,40,'#e0aaff',.35,109)+hi(76,90,14,24);
+case 'popsicle':return `<rect x="88" y="140" width="24" height="52" rx="10" fill="#deb887"/><path d="M58 150 L58 66 C58 36 78 20 100 20 C122 20 142 36 142 66 L142 150Z" fill="${B}"/><path d="M58 96 Q100 76 142 96 L142 118 Q100 98 58 118Z" fill="#fff" opacity=".75"/>`+speck(100,64,32,30,18,'#ff4d6d',.8,113)+hi(78,62,11,26);
+case 'pudding':return `<ellipse cx="100" cy="178" rx="70" ry="14" fill="#fff"/><path d="M48 78 L152 78 L138 168 L62 168Z" fill="${B}"/><ellipse cx="100" cy="78" rx="54" ry="18" fill="#bc6c25"/><circle cx="100" cy="56" r="17" fill="#d90429"/><path d="M100 42 Q112 28 126 30" stroke="#386641" stroke-width="5" fill="none"/>`+hi(72,112,11,24);
+case 'bear':return `<circle cx="56" cy="58" r="27" fill="${B}"/><circle cx="144" cy="58" r="27" fill="${B}"/><circle cx="56" cy="58" r="14" fill="#ffe5d9"/><circle cx="144" cy="58" r="14" fill="#ffe5d9"/><circle cx="100" cy="118" r="66" fill="${B}"/><ellipse cx="100" cy="140" rx="30" ry="23" fill="#ffe5d9"/><circle cx="76" cy="108" r="7" fill="#26180f"/><circle cx="124" cy="108" r="7" fill="#26180f"/><ellipse cx="100" cy="132" rx="11" ry="8" fill="#26180f"/><path d="M100 140 q0 12 -14 10 M100 140 q0 12 14 10" stroke="#26180f" stroke-width="4" fill="none"/>`;
+case 'pig':return `<path d="M52 66 L44 34 L80 48Z" fill="${B}"/><path d="M148 66 L156 34 L120 48Z" fill="${B}"/><circle cx="100" cy="118" r="68" fill="${B}"/><ellipse cx="100" cy="132" rx="30" ry="22" fill="#ff8fab"/><circle cx="90" cy="132" r="6" fill="#c9184a"/><circle cx="110" cy="132" r="6" fill="#c9184a"/><circle cx="72" cy="100" r="7" fill="#26180f"/><circle cx="128" cy="100" r="7" fill="#26180f"/><circle cx="58" cy="128" r="11" fill="#ff7096" opacity=".6"/><circle cx="142" cy="128" r="11" fill="#ff7096" opacity=".6"/>`;
+case 'frog':return `<circle cx="64" cy="62" r="25" fill="${B}"/><circle cx="136" cy="62" r="25" fill="${B}"/><circle cx="64" cy="62" r="15" fill="#fff"/><circle cx="136" cy="62" r="15" fill="#fff"/><circle cx="64" cy="64" r="7" fill="#142601"/><circle cx="136" cy="64" r="7" fill="#142601"/><ellipse cx="100" cy="128" rx="70" ry="58" fill="${B}"/><path d="M58 132 Q100 166 142 132" stroke="#1b4332" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="52" cy="124" r="11" fill="#ffafcc" opacity=".75"/><circle cx="148" cy="124" r="11" fill="#ffafcc" opacity=".75"/>`;
+case 'planet':return `<ellipse cx="100" cy="116" rx="92" ry="27" fill="none" stroke="#c77dff" stroke-width="13" transform="rotate(-14 100 116)"/><circle cx="100" cy="110" r="58" fill="${B}"/><path d="M46 92 Q100 116 154 88 M50 132 Q100 154 150 128" stroke="${D}" stroke-width="10" fill="none" opacity=".55"/><circle cx="82" cy="86" r="13" fill="#fff" opacity=".4"/><path d="M14 132 Q100 168 186 96" stroke="#e0aaff" stroke-width="13" fill="none" stroke-linecap="round"/>`;
+case 'rainbow':return `<circle cx="100" cy="112" r="70" fill="#ef476f"/><path d="M34 88 A70 70 0 0 1 166 88 L148 88 A52 52 0 0 0 52 88Z" fill="#ffd166"/><path d="M52 88 A52 52 0 0 1 148 88 L132 88 A36 36 0 0 0 68 88Z" fill="#06d6a0"/><path d="M68 88 A36 36 0 0 1 132 88Z" fill="#118ab2"/><ellipse cx="100" cy="150" rx="52" ry="24" fill="#fff" opacity=".9"/>`+hi(66,74,13,18);
+case 'cheese':return `<path d="M24 150 L168 62 L176 150Z" fill="${B}"/><path d="M24 150 L176 150 L176 168 L24 168Z" fill="${D}"/><circle cx="76" cy="132" r="15" fill="#e07b00" opacity=".75"/><circle cx="126" cy="112" r="11" fill="#e07b00" opacity=".75"/><circle cx="104" cy="142" r="8" fill="#e07b00" opacity=".75"/><circle cx="146" cy="136" r="7" fill="#e07b00" opacity=".75"/>`;
+default:return stem(100,48)+leaf(106,36,-14)+`<ellipse cx="100" cy="118" rx="58" ry="64" fill="${B}"/>`+hi(74,88,15,24);
+}}
+function crackSVG(press){
+if(press<.28)return '';
+const n=Math.floor(4+(press-.28)*26),w=press>.6?4.2:2.6,op=.55+press*.45;let s='';
+const r=R(999);
+for(let i=0;i<n;i++){const a=i/n*6.283+r()*.3;let x=100,y=112,d=`M100 112`;const segs=3+Math.floor(press*3);
+for(let k=0;k<segs;k++){const len=16+r()*18+press*10,aa=a+(r()-.5)*.7;x+=Math.cos(aa)*len;y+=Math.sin(aa)*len;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;
+if(k==1&&press>.45){const ba=aa+(r()>.5?.8:-.8);d+=` M${x.toFixed(1)} ${y.toFixed(1)} L${(x+Math.cos(ba)*26).toFixed(1)} ${(y+Math.sin(ba)*26).toFixed(1)} M${x.toFixed(1)} ${y.toFixed(1)}`}}
+s+=`<path d="${d}" stroke="rgba(30,40,50,.55)" stroke-width="${w+1.6}" fill="none" opacity="${op}" stroke-linejoin="round"/><path d="${d}" stroke="#ffffff" stroke-width="${w}" fill="none" opacity="${op}" stroke-linejoin="round"/>`}
+if(press>.5){for(let ring=0;ring<3;ring++){const rad=26+ring*24+(press-.5)*30;let d='';for(let i=0;i<=14;i++){const a=i/14*6.283,rr=rad*(0.82+((i*37+ring*13)%10)/38);const x=100+Math.cos(a)*rr,y=112+Math.sin(a)*rr;d+=(i?' L':'M')+x.toFixed(1)+' '+y.toFixed(1)}s+=`<path d="${d}" stroke="#fff" stroke-width="${press>.75?3.4:2.2}" fill="none" opacity="${.5+press*.4}"/>`}}
+return s;
+}
+
+let cur=0,press=0,holding=false,popped=0;
 const svg=document.getElementById('fruit'),fx=document.getElementById('fx'),ctx=fx.getContext('2d');
-function draw(squash,cracks){
- const f=FRUITS[cur],sx=1+squash*.45,sy=1-squash*.38;
- let seeds='';if(f.seeds)for(let i=0;i<26;i++){const a=i*2.4,r=18+(i%5)*13;seeds+=`<ellipse cx="${100+Math.cos(a)*r*.8}" cy="${112+Math.sin(a)*r}" rx="2.4" ry="3.6" fill="#ffe5ec" opacity=".9"/>`}
- let stripes='';if(f.stripes)for(let i=-2;i<=2;i++)stripes+=`<path d="M${100+i*26} 38 Q ${100+i*38} 110 ${100+i*26} 182" stroke="${f.dark}" stroke-width="11" fill="none" opacity=".65"/>`;
- let crack='';if(cracks>0){for(let i=0;i<cracks;i++){const a=i*1.7;crack+=`<path d="M100 110 l${Math.cos(a)*34} ${Math.sin(a)*30} l${Math.cos(a+.6)*22} ${Math.sin(a+.6)*20}" stroke="#ffffff" stroke-width="4" fill="none" opacity=".85"/>`}}
- svg.innerHTML=`<defs><radialGradient id="g" cx="35%" cy="28%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="35%" stop-color="${f.body}"/><stop offset="100%" stop-color="${f.dark}"/></radialGradient></defs>
- <g transform="translate(100 112) scale(${sx} ${sy}) translate(-100 -112)">
- <path d="M100 34 C58 34 34 66 34 106 C34 150 64 184 100 184 C136 184 166 150 166 106 C166 66 142 34 100 34Z" fill="url(#g)"/>
- ${stripes}${seeds}${f.crease?'<path d="M100 40 Q84 110 100 180" stroke="'+f.dark+'" stroke-width="4" fill="none" opacity=".5"/>':''}
- <ellipse cx="100" cy="186" rx="46" ry="8" fill="#000" opacity=".14"/>
- ${Array.from({length:70},(_,i)=>{const a=i*2.399,r=12+(i%9)*7.2,x=100+Math.cos(a)*r*.82,y=110+Math.sin(a)*r;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+(i%3)*.7).toFixed(1)}" fill="${i%2?'#ffffff':'#000000'}" opacity="${i%2?.16:.10}"/>`}).join('')}
- <ellipse cx="72" cy="72" rx="20" ry="30" fill="#fff" opacity=".42" transform="rotate(-18 72 72)"/>
- <ellipse cx="66" cy="62" rx="8" ry="14" fill="#fff" opacity=".65" transform="rotate(-18 66 62)"/>
- <path d="M150 70 Q168 110 150 152" stroke="#fff" stroke-width="5" fill="none" opacity=".28" stroke-linecap="round"/>
- <path d="M100 36 Q104 16 120 10" stroke="#6a4c2f" stroke-width="6" fill="none" stroke-linecap="round"/>
- <path d="M104 28 Q132 6 150 22 Q128 42 104 28Z" fill="${f.leaf}"/>${crack}</g>`;
+let AC=null,lastCrackle=0;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=='suspended')AC.resume();return AC}
+function crackle(intensity){
+ const ac=audio();if(!ac)return;const t=ac.currentTime;
+ const n=2+Math.floor(intensity*5);
+ for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),tt=t+i*.03+Math.random()*.025;
+  o.type='triangle';o.frequency.value=2200+Math.random()*3800;
+  g.gain.setValueAtTime(.05+intensity*.13,tt);g.gain.exponentialRampToValueAtTime(.001,tt+.09+Math.random()*.08);
+  o.connect(g).connect(ac.destination);o.start(tt);o.stop(tt+.2)}
+}
+function draw(){
+ const f=FRUITS[cur],sx=1+press*.45,sy=1-press*.38;
+ svg.innerHTML=`<defs><radialGradient id="g" cx="35%" cy="28%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".7"/><stop offset="38%" stop-color="${f.body}"/><stop offset="100%" stop-color="${f.dark}"/></radialGradient></defs>
+ <ellipse cx="100" cy="192" rx="50" ry="8" fill="#000" opacity=".15"/>
+ <g transform="translate(100 112) scale(${sx} ${sy}) translate(-100 -112)">${shapeSVG(f)}${crackSVG(press)}</g>`;
 }
 function resize(){fx.width=innerWidth;fx.height=document.getElementById('stage').clientHeight}addEventListener('resize',resize);resize();
 const bar=document.getElementById('bar');
-FRUITS.forEach((f,i)=>{const b=document.createElement('button');b.className='chip'+(i==0?' on':'');b.textContent=f.name;b.onclick=()=>{cur=i;press=0;document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==i));draw(0,0);upd()};bar.appendChild(b)});
-function upd(){document.getElementById('score').textContent=`已捏爆 ${popped} 个 · 压力 ${Math.round(press*100)}%`}
+FRUITS.forEach((f,i)=>{const b=document.createElement('button');b.className='chip'+(i==0?' on':'');b.textContent=f.name;b.onclick=()=>{cur=i;press=0;document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==i));draw();upd()};bar.appendChild(b)});
+function upd(){document.getElementById('score').textContent=`已捏爆 ${popped} 个 · 压力 ${Math.round(press*100)}%${press>.6?' · 玻璃碎裂中！':press>.28?' · 裂纹扩散…':''}`}
 let particles=[];
+function spawnShards(n,big){
+ const r=fx.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(big?4:2)+Math.random()*(big?15:7);
+  particles.push({x:cx+(Math.random()-.5)*(big?60:110),y:cy+(Math.random()-.5)*(big?60:110),vx:Math.cos(a)*v,vy:Math.sin(a)*v-(big?6:3),r:(big?8:4)+Math.random()*(big?30:12),c:'rgba(215,245,255,.9)',life:1,shard:1,rot:Math.random()*7,vr:(Math.random()-.5)*.6})}
+}
 function burst(){
  const f=FRUITS[cur],r=fx.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
- for(let i=0;i<260;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*13;
+ for(let i=0;i<280;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*14;
   particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:2+Math.random()*9,c:Math.random()<.75?f.juice:'#ffffff',life:1})}
- for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*7;
-  particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:8+Math.random()*16,c:f.body,life:1,chunk:1})}
- for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*11;
-  particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:6+Math.random()*22,c:'rgba(220,245,255,.85)',life:1,shard:1,rot:Math.random()*7,vr:(Math.random()-.5)*.5})}
- if(navigator.vibrate)navigator.vibrate([90,40,160,40,220]);
+ for(let i=0;i<16;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*8;
+  particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:9+Math.random()*18,c:f.body,life:1,chunk:1})}
+ spawnShards(110,true);
+ if(navigator.vibrate)navigator.vibrate([90,40,170,40,240]);
  document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');
- try{const AC=new (window.AudioContext||window.webkitAudioContext)(),o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(320,AC.currentTime);o.frequency.exponentialRampToValueAtTime(45,AC.currentTime+.35);g.gain.setValueAtTime(.5,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.4);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.42);
-  for(let i=0;i<9;i++){const o2=AC.createOscillator(),g2=AC.createGain(),t=AC.currentTime+i*.045+Math.random()*.03;
-   o2.type='triangle';o2.frequency.value=2600+Math.random()*3400;g2.gain.setValueAtTime(.16,t);g2.gain.exponentialRampToValueAtTime(.001,t+.16);
-   o2.connect(g2).connect(AC.destination);o2.start(t);o2.stop(t+.18)}}catch(e){}
+ const ac=audio();
+ if(ac){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(320,ac.currentTime);o.frequency.exponentialRampToValueAtTime(45,ac.currentTime+.35);g.gain.setValueAtTime(.5,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.42);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.44);crackle(1.4);setTimeout(()=>crackle(1),90);setTimeout(()=>crackle(.7),200)}
 }
 function loop(){
  ctx.clearRect(0,0,fx.width,fx.height);
  particles=particles.filter(p=>p.life>0);
- particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.38;p.vx*=.985;p.life-=.012;
-  ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;ctx.beginPath();
-  if(p.shard){p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.beginPath();ctx.moveTo(0,-p.r);ctx.lineTo(p.r*.55,p.r*.7);ctx.lineTo(-p.r*.6,p.r*.45);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.4;ctx.stroke();ctx.restore()}
-  else if(p.chunk){ctx.ellipse(p.x,p.y,p.r,p.r*.62,p.x*.05,0,7);ctx.fill()}else{ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}});
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.36;p.vx*=.985;p.life-=.011;
+  ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;
+  if(p.shard){p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.beginPath();ctx.moveTo(0,-p.r);ctx.lineTo(p.r*.55,p.r*.75);ctx.lineTo(-p.r*.62,p.r*.45);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.98)';ctx.lineWidth=1.6;ctx.stroke();ctx.restore()}
+  else if(p.chunk){ctx.beginPath();ctx.ellipse(p.x,p.y,p.r,p.r*.62,p.x*.05,0,7);ctx.fill()}
+  else{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}});
  ctx.globalAlpha=1;
- if(holding&&press<1){press=Math.min(1,press+.011);if(navigator.vibrate&&press>.55&&Math.random()<.3)navigator.vibrate(12);
-  draw(press,press>.72?Math.floor((press-.72)*22):0);upd();
-  if(press>=1){popped++;burst();svg.style.transform='scale(1.5)';svg.style.opacity='0';
+ if(holding&&press<1){
+  press=Math.min(1,press+.011);
+  if(press>.28){
+   const now=performance.now(),gap=Math.max(55,340-press*300);
+   if(now-lastCrackle>gap){lastCrackle=now;crackle(press);if(navigator.vibrate)navigator.vibrate(press>.6?[18,20,26]:10)}
+   if(press>.6)spawnShards(3,false);
+   else if(press>.45&&Math.random()<.5)spawnShards(1,false);
+  }
+  draw();upd();
+  if(press>=1){popped++;burst();svg.style.transform='scale(1.55)';svg.style.opacity='0';
    setTimeout(()=>{press=0;svg.style.transform='';svg.style.opacity='1';let n;do{n=Math.floor(Math.random()*FRUITS.length)}while(n==cur);cur=n;
-    document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==cur));draw(0,0);upd()},650)}}
- else if(!holding&&press>0&&press<1){press=Math.max(0,press-.06);draw(press,0);upd()}
+    document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==cur));
+    document.querySelectorAll('.chip')[cur].scrollIntoView({inline:'center',block:'nearest'});
+    draw();upd()},700)}}
+ else if(!holding&&press>0&&press<1&&!window.__freeze){press=Math.max(0,press-.06);draw();upd()}
  requestAnimationFrame(loop)}
-svg.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointerdown',e=>{e.preventDefault();audio();holding=true;try{svg.setPointerCapture(e.pointerId)}catch(err){}});
 ['pointerup','pointercancel'].forEach(ev=>svg.addEventListener(ev,()=>holding=false));
-draw(0,0);upd();loop();
+const q=new URLSearchParams(location.search);
+if(q.get('fruit')){const i=FRUITS.findIndex(f=>f.name==q.get('fruit'));if(i>=0){cur=i;document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==cur))}}
+if(q.get('press')){press=Math.min(1,parseFloat(q.get('press'))||0);window.__freeze=1}
+draw();upd();loop();
+if(q.get('burst')){setTimeout(()=>{burst();spawnShards(60,true)},350)}
+window.__set=(name,p)=>{const i=FRUITS.findIndex(f=>f.name==name);if(i>=0)cur=i;press=p||0;window.__freeze=p>0;draw();upd()};
+
 </script></body></html>
