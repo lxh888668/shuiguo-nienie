@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>水果脆皮捏捏</title><style>
+*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{font-family:system-ui;background:linear-gradient(180deg,#fff7e6,#ffe3ec);overflow:hidden;height:100dvh;user-select:none}
+#top{padding:14px;text-align:center}#top h1{font-size:26px;color:#7a2e0e}#top p{color:#9a5a3a;font-size:13px;margin-top:4px}
+#bar{display:flex;gap:8px;justify-content:center;padding:6px;flex-wrap:wrap}.chip{background:#fff;border:2px solid #ffb3c6;border-radius:999px;padding:6px 14px;font-weight:700;color:#c9184a;cursor:pointer}.chip.on{background:#ff4d6d;color:#fff}
+#stage{position:relative;height:62dvh;display:flex;align-items:center;justify-content:center}
+#fruit{width:min(72vw,340px);height:min(72vw,340px);cursor:pointer;touch-action:none;filter:drop-shadow(0 24px 24px rgba(122,46,14,.28));transition:transform .05s}
+canvas#fx{position:absolute;inset:0;pointer-events:none}
+#hint{text-align:center;color:#7a2e0e;font-weight:700;padding:8px}
+#score{text-align:center;font-size:15px;color:#590d22}
+.shake{animation:shk .45s}@keyframes shk{0%,100%{transform:translate(0)}20%{transform:translate(-10px,4px) rotate(-1deg)}40%{transform:translate(9px,-5px) rotate(1deg)}60%{transform:translate(-7px,-3px)}80%{transform:translate(6px,3px)}}
+</style></head><body>
+<div id="top"><h1>水果脆皮捏捏</h1><p>按住挤压，松手回弹；捏到临界点——爆浆！</p></div>
+<div id="bar"></div>
+<div id="stage"><canvas id="fx"></canvas><svg id="fruit" viewBox="0 0 200 200"></svg></div>
+<div id="score"></div><div id="hint">👆 按住水果用力捏</div>
+<script>
+const FRUITS=[
+{name:'草莓',body:'#ff3355',dark:'#c9184a',juice:'#ff4d6d',leaf:'#2d9d4f',seeds:1},
+{name:'橙子',body:'#ff9500',dark:'#e07b00',juice:'#ffb703',leaf:'#2d9d4f'},
+{name:'西瓜',body:'#2d9d4f',dark:'#1b6b35',juice:'#ff3355',stripes:1},
+{name:'葡萄',body:'#7b2cbf',dark:'#5a189a',juice:'#9d4edd',leaf:'#2d9d4f'},
+{name:'柠檬',body:'#ffd60a',dark:'#e0aa00',juice:'#ffe45e',leaf:'#2d9d4f'},
+{name:'桃子',body:'#ffb3c6',dark:'#ff8fab',juice:'#ffc2d1',leaf:'#2d9d4f',crease:1},
+{name:'蓝莓',body:'#4361ee',dark:'#3a0ca3',juice:'#7209b7',leaf:'#2d9d4f'},
+{name:'芒果',body:'#ffb703',dark:'#fb8500',juice:'#ffcf56',leaf:'#2d9d4f'},
+{name:'猕猴桃',body:'#8ac926',dark:'#5a8f1a',juice:'#b5e48c',leaf:'#2d9d4f',seeds:1},
+{name:'火龙果',body:'#ef476f',dark:'#c9184a',juice:'#ff8fab',leaf:'#2d9d4f',seeds:1},
+{name:'菠萝',body:'#ffd60a',dark:'#e07b00',juice:'#ffe45e',leaf:'#2d9d4f',stripes:1},
+{name:'樱桃',body:'#d90429',dark:'#8d0801',juice:'#ef233c',leaf:'#2d9d4f'},
+{name:'雪糕',body:'#ffc8dd',dark:'#ff8fab',juice:'#fff0f3',leaf:'#b08968',crease:1},
+{name:'布丁',body:'#ffcf56',dark:'#e07b00',juice:'#ffe5b4',leaf:'#b08968'},
+{name:'小熊',body:'#cb997e',dark:'#9c6644',juice:'#ffe5d9',leaf:'#7f5539'},
+{name:'小猪',body:'#ffb3c6',dark:'#ff8fab',juice:'#ffc2d1',leaf:'#ff7096'},
+{name:'青蛙',body:'#70e000',dark:'#38b000',juice:'#ccff33',leaf:'#2d9d4f'},
+{name:'星球',body:'#4cc9f0',dark:'#4361ee',juice:'#b8f2e6',leaf:'#7209b7',stripes:1},
+{name:'彩虹球',body:'#f72585',dark:'#7209b7',juice:'#4cc9f0',leaf:'#ffd60a',stripes:1},
+{name:'奶酪',body:'#ffd60a',dark:'#e0aa00',juice:'#ffe45e',leaf:'#e07b00',seeds:1}];
+let cur=0,press=0,holding=false,popped=0,total=0,raf;
+const svg=document.getElementById('fruit'),fx=document.getElementById('fx'),ctx=fx.getContext('2d');
+function draw(squash,cracks){
+ const f=FRUITS[cur],sx=1+squash*.45,sy=1-squash*.38;
+ let seeds='';if(f.seeds)for(let i=0;i<26;i++){const a=i*2.4,r=18+(i%5)*13;seeds+=`<ellipse cx="${100+Math.cos(a)*r*.8}" cy="${112+Math.sin(a)*r}" rx="2.4" ry="3.6" fill="#ffe5ec" opacity=".9"/>`}
+ let stripes='';if(f.stripes)for(let i=-2;i<=2;i++)stripes+=`<path d="M${100+i*26} 38 Q ${100+i*38} 110 ${100+i*26} 182" stroke="${f.dark}" stroke-width="11" fill="none" opacity=".65"/>`;
+ let crack='';if(cracks>0){for(let i=0;i<cracks;i++){const a=i*1.7;crack+=`<path d="M100 110 l${Math.cos(a)*34} ${Math.sin(a)*30} l${Math.cos(a+.6)*22} ${Math.sin(a+.6)*20}" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/>`}}
+ svg.innerHTML=`<defs><radialGradient id="g" cx="35%" cy="28%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="35%" stop-color="${f.body}"/><stop offset="100%" stop-color="${f.dark}"/></radialGradient></defs>
+ <g transform="translate(100 112) scale(${sx} ${sy}) translate(-100 -112)">
+ <path d="M100 34 C58 34 34 66 34 106 C34 150 64 184 100 184 C136 184 166 150 166 106 C166 66 142 34 100 34Z" fill="url(#g)"/>
+ ${stripes}${seeds}${f.crease?'<path d="M100 40 Q84 110 100 180" stroke="'+f.dark+'" stroke-width="4" fill="none" opacity=".5"/>':''}
+ <ellipse cx="72" cy="72" rx="20" ry="30" fill="#fff" opacity=".38" transform="rotate(-18 72 72)"/>
+ <path d="M100 36 Q104 16 120 10" stroke="#6a4c2f" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M104 28 Q132 6 150 22 Q128 42 104 28Z" fill="${f.leaf}"/>${crack}</g>`;
+}
+function resize(){fx.width=innerWidth;fx.height=document.getElementById('stage').clientHeight}addEventListener('resize',resize);resize();
+const bar=document.getElementById('bar');
+FRUITS.forEach((f,i)=>{const b=document.createElement('button');b.className='chip'+(i==0?' on':'');b.textContent=f.name;b.onclick=()=>{cur=i;press=0;document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==i));draw(0,0);upd()};bar.appendChild(b)});
+function upd(){document.getElementById('score').textContent=`已捏爆 ${popped} 个 · 压力 ${Math.round(press*100)}%`}
+let particles=[];
+function burst(){
+ const f=FRUITS[cur],r=fx.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
+ for(let i=0;i<260;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*13;
+  particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:2+Math.random()*9,c:Math.random()<.75?f.juice:'#ffffff',life:1})}
+ for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*7;
+  particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:8+Math.random()*16,c:f.body,life:1,chunk:1})}
+ if(navigator.vibrate)navigator.vibrate([90,40,160,40,220]);
+ document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');
+ try{const AC=new (window.AudioContext||window.webkitAudioContext)(),o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(320,AC.currentTime);o.frequency.exponentialRampToValueAtTime(45,AC.currentTime+.35);g.gain.setValueAtTime(.5,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.4);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.42)}catch(e){}
+}
+function loop(){
+ ctx.clearRect(0,0,fx.width,fx.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.38;p.vx*=.985;p.life-=.012;
+  ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;ctx.beginPath();
+  if(p.chunk){ctx.ellipse(p.x,p.y,p.r,p.r*.62,p.x*.05,0,7)}else ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});
+ ctx.globalAlpha=1;
+ if(holding&&press<1){press=Math.min(1,press+.011);if(navigator.vibrate&&press>.55&&Math.random()<.3)navigator.vibrate(12);
+  draw(press,press>.72?Math.floor((press-.72)*22):0);upd();
+  if(press>=1){popped++;burst();svg.style.transform='scale(1.5)';svg.style.opacity='0';
+   setTimeout(()=>{press=0;svg.style.transform='';svg.style.opacity='1';let n;do{n=Math.floor(Math.random()*FRUITS.length)}while(n==cur);cur=n;
+    document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==cur));draw(0,0);upd()},650)}}
+ else if(!holding&&press>0&&press<1){press=Math.max(0,press-.06);draw(press,0);upd()}
+ requestAnimationFrame(loop)}
+svg.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;svg.setPointerCapture(e.pointerId)});
+['pointerup','pointercancel'].forEach(ev=>svg.addEventListener(ev,()=>holding=false));
+draw(0,0);upd();loop();
+</script></body></html>
