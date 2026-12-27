@@ -9,7 +9,7 @@ canvas#fx{position:absolute;inset:0;pointer-events:none}
 #score{text-align:center;font-size:15px;color:#590d22}
 .shake{animation:shk .45s}@keyframes shk{0%,100%{transform:translate(0)}20%{transform:translate(-10px,4px) rotate(-1deg)}40%{transform:translate(9px,-5px) rotate(1deg)}60%{transform:translate(-7px,-3px)}80%{transform:translate(6px,3px)}}
 </style></head><body>
-<div id="top"><h1 style="font-size:34px;color:#0b6e4f;text-shadow:2px 2px 0 #fff3b0">再捏一颗 · 脆皮捏捏</h1><p>按住挤压，松手回弹；捏到临界点——爆浆！</p></div>
+<div id="top"><h1 style="font-size:34px;color:#0b6e4f;text-shadow:2px 2px 0 #fff3b0">再捏一颗 · 脆皮捏捏</h1><p>轻点局部碎裂，裂纹累积；按住挤压捏爆——爆浆！</p></div>
 <div id="bar"></div>
 <div id="stage"><canvas id="fx"></canvas><div id="bag"><svg id="fruit" viewBox="0 0 200 200"></svg></div></div>
 <div id="score"></div><div id="hint"><span style="background:#0b6e4f;color:#fff;padding:10px 34px;border-radius:999px;font-size:18px;box-shadow:0 4px 0 #084c36">捏一下 · 按住用力</span></div>
@@ -125,6 +125,18 @@ if(press>.5){for(let ring=0;ring<3;ring++){const rad=26+ring*24+(press-.5)*30;le
 return s;
 }
 
+let localCracks=[];
+function localCrackSVG(c,expand){
+ const rad=c.r*(1+(expand||0)*2.2),n=7,w=1.5+(expand||0)*1.6;let out='';
+ const r=R(c.seed);
+ for(let i=0;i<n;i++){const a=i/n*6.283+r()*.35;let x=c.x,y=c.y,d=`M${c.x} ${c.y}`;const segs=3;
+  for(let k=0;k<segs;k++){const len=rad/2.4*(0.7+r()*.6),aa=a+(r()-.5)*.65;x+=Math.cos(aa)*len;y+=Math.sin(aa)*len;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;
+   if(k==1){const ba=aa+(r()>.5?.85:-.85);d+=` M${x.toFixed(1)} ${y.toFixed(1)} L${(x+Math.cos(ba)*rad*.55).toFixed(1)} ${(y+Math.sin(ba)*rad*.55).toFixed(1)} M${x.toFixed(1)} ${y.toFixed(1)}`}}
+  out+=`<path d="${d}" stroke="rgba(30,40,50,.6)" stroke-width="${w+1.7}" fill="none" opacity=".95" stroke-linejoin="round"/><path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity=".98" stroke-linejoin="round"/>`}
+ for(let ring=0;ring<1;ring++){const rr=rad*(.45+ring*.42);let d='';for(let i=0;i<=12;i++){const a=i/12*6.283,rad2=rr*(0.8+((i*29+c.seed+ring*7)%10)/42);const x=c.x+Math.cos(a)*rad2,y=c.y+Math.sin(a)*rad2;d+=(i?' L':'M')+x.toFixed(1)+' '+y.toFixed(1)}out+=`<path d="${d}" stroke="#fff" stroke-width="1.4" fill="none" opacity=".75"/>`}
+ out+=`<circle cx="${c.x}" cy="${c.y}" r="2.6" fill="#fff" opacity=".95"/><circle cx="${c.x}" cy="${c.y}" r="5" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+ return out;
+}
 let cur=0,press=0,holding=false,popped=0;
 const svg=document.getElementById('fruit'),fx=document.getElementById('fx'),ctx=fx.getContext('2d');
 let AC=null,lastCrackle=0;
@@ -141,17 +153,33 @@ function draw(){
  const f=FRUITS[cur],sx=1+press*.45,sy=1-press*.38;
  svg.innerHTML=`<defs><radialGradient id="g" cx="35%" cy="28%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".7"/><stop offset="38%" stop-color="${f.body}"/><stop offset="100%" stop-color="${f.dark}"/></radialGradient></defs>
  <ellipse cx="100" cy="192" rx="50" ry="8" fill="#000" opacity=".15"/>
- <g transform="translate(100 112) scale(${sx} ${sy}) translate(-100 -112)">${shapeSVG(f)}${crackSVG(press)}</g>`;
+ <g transform="translate(100 112) scale(${sx} ${sy}) translate(-100 -112)">${shapeSVG(f)}${localCracks.map(c=>localCrackSVG(c,press>.28?press:0)).join('')}${localCracks.length?crackSVG(Math.max(0,press-.15)):crackSVG(press)}</g>`;
 }
 function resize(){fx.width=innerWidth;fx.height=document.getElementById('stage').clientHeight}addEventListener('resize',resize);resize();
 const bar=document.getElementById('bar');
-FRUITS.forEach((f,i)=>{const b=document.createElement('button');b.className='chip'+(i==0?' on':'');b.textContent=f.name;b.onclick=()=>{cur=i;press=0;document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==i));draw();upd()};bar.appendChild(b)});
-function upd(){document.getElementById('score').textContent=`已捏爆 ${popped} 个 · 压力 ${Math.round(press*100)}%${press>.6?' · 玻璃碎裂中！':press>.28?' · 裂纹扩散…':''}`}
+FRUITS.forEach((f,i)=>{const b=document.createElement('button');b.className='chip'+(i==0?' on':'');b.textContent=f.name;b.onclick=()=>{cur=i;press=0;localCracks=[];document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==i));draw();upd()};bar.appendChild(b)});
+function upd(){document.getElementById('score').textContent=`已捏爆 ${popped} 个 · 局部裂纹 ${localCracks.length} 处 · 压力 ${Math.round(press*100)}%${press>.6?' · 玻璃碎裂中！':press>.28?' · 裂纹扩散…':''}`}
 let particles=[];
 function spawnShards(n,big){
  const r=fx.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(big?4:2)+Math.random()*(big?15:7);
   particles.push({x:cx+(Math.random()-.5)*(big?60:110),y:cy+(Math.random()-.5)*(big?60:110),vx:Math.cos(a)*v,vy:Math.sin(a)*v-(big?6:3),r:(big?8:4)+Math.random()*(big?30:12),c:'rgba(215,245,255,.9)',life:1,shard:1,rot:Math.random()*7,vr:(Math.random()-.5)*.6})}
+}
+function spawnShardsAt(px,py,n){
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*5.5;
+  particles.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.5,r:3+Math.random()*11,c:'rgba(215,245,255,.95)',life:1,shard:1,rot:Math.random()*7,vr:(Math.random()-.5)*.6})}
+}
+function addLocalCrack(clientX,clientY){
+ const rect=svg.getBoundingClientRect();
+ let x=(clientX-rect.left)/rect.width*200, y=(clientY-rect.top)/rect.height*200;
+ const sx=1+press*.45, sy=1-press*.38;
+ x=100+(x-100)/sx; y=112+(y-112)/sy;
+ x=Math.max(18,Math.min(182,x)); y=Math.max(18,Math.min(188,y));
+ localCracks.push({x:+x.toFixed(1),y:+y.toFixed(1),r:20+Math.random()*9,seed:Math.floor(Math.random()*100000)+7});
+ const fr=fx.getBoundingClientRect();
+ spawnShardsAt(clientX-fr.left,clientY-fr.top,14);
+ crackle(.75); if(navigator.vibrate)navigator.vibrate([16,24,20]);
+ draw(); upd();
 }
 function burst(){
  const f=FRUITS[cur],r=fx.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
@@ -184,19 +212,26 @@ function loop(){
   }
   draw();upd();
   if(press>=1){popped++;burst();svg.style.transform='scale(1.55)';svg.style.opacity='0';
-   setTimeout(()=>{press=0;svg.style.transform='';svg.style.opacity='1';let n;do{n=Math.floor(Math.random()*FRUITS.length)}while(n==cur);cur=n;
+   setTimeout(()=>{press=0;localCracks=[];svg.style.transform='';svg.style.opacity='1';let n;do{n=Math.floor(Math.random()*FRUITS.length)}while(n==cur);cur=n;
     document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==cur));
     document.querySelectorAll('.chip')[cur].scrollIntoView({inline:'center',block:'nearest'});
     draw();upd()},700)}}
  else if(!holding&&press>0&&press<1&&!window.__freeze){press=Math.max(0,press-.06);draw();upd()}
  requestAnimationFrame(loop)}
-svg.addEventListener('pointerdown',e=>{e.preventDefault();audio();holding=true;try{svg.setPointerCapture(e.pointerId)}catch(err){}});
-['pointerup','pointercancel'].forEach(ev=>svg.addEventListener(ev,()=>holding=false));
+let downAt=0,downX=0,downY=0,holdTimer=null;
+svg.addEventListener('pointerdown',e=>{e.preventDefault();audio();downAt=performance.now();downX=e.clientX;downY=e.clientY;
+ try{svg.setPointerCapture(e.pointerId)}catch(err){}
+ clearTimeout(holdTimer);holdTimer=setTimeout(()=>{holding=true},170);});
+svg.addEventListener('pointerup',e=>{clearTimeout(holdTimer);const dt=performance.now()-downAt,dist=Math.hypot(e.clientX-downX,e.clientY-downY);
+ const wasHolding=holding;holding=false;
+ if(dt<350&&dist<24&&!wasHolding){addLocalCrack(e.clientX,e.clientY)}});
+svg.addEventListener('pointercancel',()=>{clearTimeout(holdTimer);holding=false});
 const q=new URLSearchParams(location.search);
 if(q.get('fruit')){const i=FRUITS.findIndex(f=>f.name==q.get('fruit'));if(i>=0){cur=i;document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j==cur))}}
 if(q.get('press')){press=Math.min(1,parseFloat(q.get('press'))||0);window.__freeze=1}
 draw();upd();loop();
+if(q.get('taps')){q.get('taps').split(';').forEach((t,i)=>{const[a,b]=t.split(',').map(Number);setTimeout(()=>window.__tap(a,b),200+i*250)})}
 if(q.get('burst')){setTimeout(()=>{burst();spawnShards(60,true)},350)}
-window.__set=(name,p)=>{const i=FRUITS.findIndex(f=>f.name==name);if(i>=0)cur=i;press=p||0;window.__freeze=p>0;draw();upd()};
+window.__tap=(x,y)=>{const r=svg.getBoundingClientRect();addLocalCrack(r.left+r.width*x/200,r.top+r.height*y/200)};window.__cracks=()=>localCracks.length;window.__set=(name,p)=>{const i=FRUITS.findIndex(f=>f.name==name);if(i>=0)cur=i;press=p||0;window.__freeze=p>0;draw();upd()};
 
 </script></body></html>
